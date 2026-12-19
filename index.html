@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كيوب التعليمية | منصة شبيهة بكلاسيرا + كايل AI</title>
+  <title>المنصة التعليمية | كايل AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,7 +17,6 @@
       --primary: #1a66cc;
       --primary-hover: #1453a8;
       --accent: #10b981;
-      --warning: #f59e0b;
       --danger: #ef4444;
       --border: #e2e8f0;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
@@ -35,25 +34,15 @@
     }
 
     * { box-sizing: border-box; font-family: 'IBM Plex Sans Arabic', sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* شاشة تسجيل الدخول */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top right, rgba(26, 102, 204, 0.14), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 40%),
-                  var(--bg);
     }
-
     .auth-card {
       width: 100%;
       max-width: 440px;
@@ -63,286 +52,122 @@
       padding: 32px;
       box-shadow: var(--shadow);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
     .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 48px; height: 48px; border-radius: 14px;
       background: linear-gradient(135deg, #1a66cc, #06b6d4);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(26, 102, 204, 0.3);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700;
     }
-
     .brand h1 { margin: 0; font-size: 20px; }
     .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 
     label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
     input, select, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: 0.2s;
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 14px; outline: none;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); background: var(--surface); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 12px; padding: 11px 18px; font-size: 14px;
+      font-weight: 600; cursor: pointer; transition: 0.2s;
     }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 16px; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn-outline:hover { background: var(--surface-2); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-success { background: var(--accent); color: #fff; }
     .btn-sm { padding: 7px 12px; font-size: 13px; width: auto; margin-top: 0; }
 
     .divider {
-      text-align: center;
-      margin: 20px 0 14px;
-      position: relative;
-      color: var(--muted);
-      font-size: 12px;
+      text-align: center; margin: 20px 0 14px; position: relative;
+      color: var(--muted); font-size: 12px;
     }
     .divider::before, .divider::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 36%;
-      height: 1px;
-      background: var(--border);
+      content: ''; position: absolute; top: 50%; width: 36%; height: 1px; background: var(--border);
     }
     .divider::before { right: 0; }
     .divider::after { left: 0; }
 
-    .hint-box {
-      background: rgba(26, 102, 204, 0.08);
-      color: var(--primary);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
+    .error-msg { color: var(--danger); font-size: 13px; margin-top: 10px; text-align: center; }
 
-    .error-msg {
-      color: var(--danger);
-      font-size: 13px;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    /* شاشة التحميل عند إنشاء المدرسة */
     .loader-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.72);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      flex-direction: column;
-      color: #fff;
-      text-align: center;
+      position: fixed; inset: 0; background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(8px); display: none; align-items: center;
+      justify-content: center; z-index: 9999; flex-direction: column; color: #fff;
     }
     .spinner {
-      width: 56px;
-      height: 56px;
-      border: 5px solid rgba(255,255,255,0.2);
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-      margin-bottom: 18px;
+      width: 56px; height: 56px; border: 5px solid rgba(255,255,255,0.2);
+      border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.9s linear infinite;
+      margin-bottom: 16px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* الواجهة الرئيسية */
-    .app-layout {
-      display: none;
-      min-height: 100vh;
-    }
+    .app-layout { display: none; min-height: 100vh; }
     .sidebar {
-      width: 260px;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 20;
+      width: 260px; background: var(--surface); border-left: 1px solid var(--border);
+      padding: 20px 16px; display: flex; flex-direction: column;
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;
     }
     .nav-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-bottom: 6px;
-      text-align: right;
-      transition: 0.15s;
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 12px; border: none; background: transparent;
+      color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer;
+      margin-bottom: 6px; text-align: right;
     }
-    .nav-btn:hover { background: var(--surface-2); }
-    .nav-btn.active {
-      background: rgba(26, 102, 204, 0.12);
-      color: var(--primary);
-      font-weight: 700;
-    }
+    .nav-btn.active { background: rgba(26, 102, 204, 0.12); color: var(--primary); font-weight: 700; }
 
-    .main-area {
-      margin-right: 260px;
-      width: calc(100% - 260px);
-      display: flex;
-      flex-direction: column;
-    }
+    .main-area { margin-right: 260px; width: calc(100% - 260px); display: flex; flex-direction: column; }
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
     }
     .content { padding: 24px; max-width: 1150px; width: 100%; margin: 0 auto; }
 
     .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(26, 102, 204, 0.12);
-      color: var(--primary);
+      display: inline-block; padding: 4px 10px; border-radius: 99px;
+      font-size: 12px; font-weight: 600; background: rgba(26, 102, 204, 0.12); color: var(--primary);
     }
     .badge.admin { background: rgba(16, 185, 129, 0.15); color: #059669; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
+    .timer-pill {
+      background: rgba(239, 68, 68, 0.12); color: var(--danger);
+      padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 14px;
     }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
-      margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
     }
     .stat-num { font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--primary); }
     .stat-label { font-size: 13px; color: var(--muted); }
-
     .section { display: none; }
     .section.active { display: block; }
+    .item-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* كايل AI */
     .chat-box {
-      height: 430px;
-      overflow-y: auto;
-      padding: 16px;
-      background: var(--surface-2);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
+      height: 390px; overflow-y: auto; padding: 16px; background: var(--surface-2);
+      border-radius: 14px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px;
     }
     .msg {
-      max-width: 82%;
-      padding: 11px 15px;
-      border-radius: 14px;
-      font-size: 14px;
-      line-height: 1.65;
-      white-space: pre-wrap;
+      max-width: 82%; padding: 11px 15px; border-radius: 14px;
+      font-size: 14px; line-height: 1.65; white-space: pre-wrap;
     }
-    .msg.user {
-      align-self: flex-start;
-      background: var(--primary);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-    .msg.ai {
-      align-self: flex-end;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
-    }
+    .msg.user { align-self: flex-start; background: var(--primary); color: #fff; }
+    .msg.ai { align-self: flex-end; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
     .chat-input-row { display: flex; gap: 10px; }
 
-    /* مودال */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
     .modal {
-      width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 24px;
-      border: 1px solid var(--border);
+      width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border-radius: 18px; padding: 24px; border: 1px solid var(--border);
     }
+    .q-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
 
     @media (max-width: 860px) {
       .sidebar { position: static; width: 100%; border-left: none; border-bottom: 1px solid var(--border); }
@@ -353,31 +178,26 @@
 </head>
 <body>
 
-  <!-- شاشة التحميل لإنشاء المدرسة -->
   <div class="loader-overlay" id="loaderOverlay">
     <div class="spinner"></div>
     <h2 id="loaderTitle">جاري إنشاء المدرسة...</h2>
     <p id="loaderSub" style="opacity:0.8;">يتم توليد رمز المدرسة وإعداد صلاحيات المدير</p>
   </div>
 
-  <!-- شاشة تسجيل الدخول -->
+  <!-- تسجيل الدخول (المدرسة المحفوظة مخفية) -->
   <div class="auth-wrapper" id="authScreen">
     <div class="auth-card">
       <div class="brand">
         <div class="brand-logo">ك</div>
         <div>
-          <h1>منصة كيوب التعليمية</h1>
-          <p>بوابة التعلم الذكي — شبيهة بكلاسيرا</p>
+          <h1>المنصة التعليمية</h1>
+          <p>بوابة التعلم الذكي</p>
         </div>
-      </div>
-
-      <div class="hint-box">
-        رمز المدرسة المحفوظ: <strong>21222</strong> (مدرسة كيوب)
       </div>
 
       <form id="loginForm">
         <label>رمز المدرسة</label>
-        <input type="text" id="loginSchoolCode" value="21222" placeholder="مثال: 21222" required />
+        <input type="text" id="loginSchoolCode" placeholder="أدخل رمز المدرسة" required />
 
         <label>الاسم الكامل</label>
         <input type="text" id="loginName" placeholder="اكتب اسمك" required />
@@ -393,12 +213,8 @@
       </form>
 
       <div class="error-msg" id="loginError"></div>
-
       <div class="divider">أو</div>
-
-      <button class="btn btn-outline" style="width:100%;" onclick="openCreateSchoolModal()">
-        🏫 إنشاء مدرسة جديدة
-      </button>
+      <button class="btn btn-outline" style="width:100%;" onclick="openCreateSchoolModal()">🏫 إنشاء مدرسة جديدة</button>
     </div>
   </div>
 
@@ -406,7 +222,6 @@
   <div class="modal-bg" id="createSchoolModal">
     <div class="modal">
       <h3 style="margin-top:0;">إنشاء مدرسة جديدة</h3>
-      <p style="font-size:13px; color:var(--muted);">سيتم توليد رمز خاص بمدرستك وتعيينك مديراً لها تلقائياً.</p>
       <label>اسم المدرسة</label>
       <input type="text" id="newSchoolName" placeholder="مثال: مدرسة النجوم الأهلية" />
       <label>اسم المدير</label>
@@ -418,14 +233,14 @@
     </div>
   </div>
 
-  <!-- واجهة المنصة الرئيسية -->
+  <!-- الواجهة الرئيسية -->
   <div class="app-layout" id="appLayout">
     <aside class="sidebar">
       <div class="brand" style="margin-bottom:20px;">
         <div class="brand-logo" style="width:40px; height:40px; font-size:18px;">ك</div>
         <div>
-          <h1 id="sideSchoolName" style="font-size:16px;">مدرسة كيوب</h1>
-          <p id="sideSchoolCode">الرمز: 21222</p>
+          <h1 id="sideSchoolName" style="font-size:16px;">المدرسة</h1>
+          <p id="sideSchoolCode">الرمز: ---</p>
         </div>
       </div>
 
@@ -443,9 +258,7 @@
 
     <main class="main-area">
       <header class="topbar">
-        <div>
-          <strong id="pageTitle">لوحة التحكم الرئيسية</strong>
-        </div>
+        <strong id="pageTitle">لوحة التحكم الرئيسية</strong>
         <div style="display:flex; align-items:center; gap:10px;">
           <span class="badge" id="userBadge">طالب</span>
           <strong id="userNameTop" style="font-size:14px;"></strong>
@@ -453,40 +266,16 @@
       </header>
 
       <div class="content">
-        <!-- الرئيسية -->
         <section id="tab-dashboard" class="section active">
           <div class="card" style="background: linear-gradient(135deg, #1a66cc, #0284c7); color:#fff; border:none;">
             <h2 style="margin:0 0 6px;">مرحباً بك، <span id="welcomeName"></span> 👋</h2>
             <p style="margin:0; opacity:0.9;">أنت الآن داخل <strong id="welcomeSchool"></strong> — رمز المدرسة: <strong id="welcomeCode"></strong></p>
           </div>
-
           <div class="stats-grid">
-            <div class="card">
-              <div class="stat-label">الواجبات المتاحة</div>
-              <div class="stat-num" id="statAssignments">0</div>
-            </div>
-            <div class="card">
-              <div class="stat-label">الاختبارات</div>
-              <div class="stat-num" id="statQuizzes">0</div>
-            </div>
-            <div class="card">
-              <div class="stat-label">غرف النقاش</div>
-              <div class="stat-num" id="statDiscussions">0</div>
-            </div>
-            <div class="card">
-              <div class="stat-label">المساعد الذكي</div>
-              <div class="stat-num" style="font-size:20px; margin-top:12px; color:var(--accent);">كايل AI جاهز</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-top:0;">وصول سريع</h3>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn btn-outline" onclick="switchTabByName('assignments')">استعراض الواجبات</button>
-              <button class="btn btn-outline" onclick="switchTabByName('quizzes')">بدء اختبار</button>
-              <button class="btn btn-outline" onclick="switchTabByName('discussions')">دخول غرف النقاش</button>
-              <button class="btn btn-primary btn-sm" onclick="switchTabByName('kyle')">اسأل كايل AI</button>
-            </div>
+            <div class="card"><div class="stat-label">الواجبات</div><div class="stat-num" id="statAssignments">0</div></div>
+            <div class="card"><div class="stat-label">الاختبارات</div><div class="stat-num" id="statQuizzes">0</div></div>
+            <div class="card"><div class="stat-label">غرف النقاش</div><div class="stat-num" id="statDiscussions">0</div></div>
+            <div class="card"><div class="stat-label">المساعد الذكي</div><div class="stat-num" style="font-size:20px; margin-top:12px; color:var(--accent);">كايل AI</div></div>
           </div>
         </section>
 
@@ -494,16 +283,17 @@
         <section id="tab-assignments" class="section">
           <div class="item-header" style="margin-bottom:14px;">
             <h2 style="margin:0;">الواجبات</h2>
-            <button class="btn btn-primary btn-sm" id="addAssignmentBtn" onclick="openAddAssignment()" style="display:none;">+ إضافة واجب</button>
+            <button class="btn btn-primary btn-sm" id="addAssignmentBtn" onclick="openAddAssignment()" style="display:none;">+ إضافة واجب بعدة أسئلة</button>
           </div>
           <div id="assignmentsList"></div>
+          <div id="activeAssignmentBox"></div>
         </section>
 
         <!-- الاختبارات -->
         <section id="tab-quizzes" class="section">
           <div class="item-header" style="margin-bottom:14px;">
             <h2 style="margin:0;">الاختبارات</h2>
-            <button class="btn btn-primary btn-sm" id="addQuizBtn" onclick="addSampleQuiz()" style="display:none;">+ إضافة اختبار جديد</button>
+            <button class="btn btn-primary btn-sm" id="addQuizBtn" onclick="openAddQuizModal()" style="display:none;">+ إضافة اختبار بوقت</button>
           </div>
           <div id="quizzesList"></div>
           <div id="activeQuizBox"></div>
@@ -524,13 +314,20 @@
             <div class="item-header" style="margin-bottom:12px;">
               <div>
                 <h2 style="margin:0;">كايل AI 🤖</h2>
-                <span style="font-size:12px; color:var(--muted);">مدعوم بـ Google Gemini API (gemini-3.5-flash-lite)</span>
+                <span style="font-size:12px; color:var(--muted);">gemini-3.5-flash-lite</span>
               </div>
-              <button class="btn btn-outline btn-sm" onclick="clearKyleChat()">مسح المحادثة</button>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline btn-sm" onclick="promptGeminiKey()">🔑 تغيير مفتاح جيميناي</button>
+                <button class="btn btn-outline btn-sm" onclick="clearKyleChat()">مسح المحادثة</button>
+              </div>
             </div>
-            <div class="chat-box" id="kyleChatBox">
-              <div class="msg ai">أهلاً! أنا كايل AI مساعدك التعليمي. كيف أقدر أساعدك اليوم في الواجبات أو الشرح أو المذاكرة؟</div>
+
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <input type="password" id="geminiKeyInput" placeholder="حط مفتاح جيميناي (Gemini API Key) هنا..." />
+              <button class="btn btn-success btn-sm" onclick="saveGeminiKey()">حفظ المفتاح</button>
             </div>
+
+            <div class="chat-box" id="kyleChatBox"></div>
             <div class="chat-input-row">
               <input type="text" id="kyleInput" placeholder="اكتب سؤالك لكايل AI..." onkeypress="if(event.key==='Enter') sendToKyle()" />
               <button class="btn btn-primary btn-sm" onclick="sendToKyle()">إرسال</button>
@@ -541,21 +338,51 @@
     </main>
   </div>
 
-  <!-- مودال إضافة واجب -->
+  <!-- مودال إضافة واجب بأسئلة متعددة -->
   <div class="modal-bg" id="assignmentModal">
     <div class="modal">
       <h3 style="margin-top:0;">إضافة واجب جديد</h3>
       <label>عنوان الواجب</label>
-      <input type="text" id="asgTitle" placeholder="مثال: حل تمارين الفصل الثالث" />
+      <input type="text" id="asgTitle" placeholder="مثال: واجب العلوم" />
       <label>المادة</label>
-      <input type="text" id="asgSubject" placeholder="مثال: الفيزياء" />
+      <input type="text" id="asgSubject" placeholder="مثال: العلوم" />
       <label>تاريخ التسليم</label>
       <input type="date" id="asgDue" />
-      <label>الوصف</label>
-      <textarea id="asgDesc" rows="3" placeholder="تفاصيل الواجب..."></textarea>
-      <div style="display:flex; gap:10px; margin-top:14px;">
+      <label>وصف مختصر</label>
+      <textarea id="asgDesc" rows="2"></textarea>
+
+      <label>أسئلة الواجب</label>
+      <div id="asgQuestionsContainer">
+        <div class="q-row"><input type="text" class="asg-q-input" placeholder="السؤال 1" /></div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="addAssignmentQuestionRow()">+ إضافة سؤال آخر</button>
+
+      <div style="display:flex; gap:10px; margin-top:16px;">
         <button class="btn btn-primary btn-sm" style="flex:1;" onclick="submitNewAssignment()">حفظ الواجب</button>
         <button class="btn btn-outline btn-sm" onclick="document.getElementById('assignmentModal').style.display='none'">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال إضافة اختبار بوقت -->
+  <div class="modal-bg" id="quizModal">
+    <div class="modal">
+      <h3 style="margin-top:0;">إضافة اختبار جديد</h3>
+      <label>عنوان الاختبار</label>
+      <input type="text" id="qzTitle" placeholder="مثال: اختبار الفترة الأولى" />
+      <label>المادة</label>
+      <input type="text" id="qzSubject" placeholder="مثال: الرياضيات" />
+      <label>مدة الاختبار (بالدقائق)</label>
+      <input type="number" id="qzDuration" min="1" max="180" value="10" />
+
+      <label>السؤال الأول</label>
+      <input type="text" id="qzQ1" placeholder="اكتب السؤال" />
+      <label>الخيارات (افصل بينهم بفاصلة)</label>
+      <input type="text" id="qzOpts1" placeholder="خيار صحيح, خيار 2, خيار 3, خيار 4" />
+
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="submitNewQuiz()">حفظ الاختبار</button>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('quizModal').style.display='none'">إلغاء</button>
       </div>
     </div>
   </div>
@@ -565,12 +392,27 @@
     let currentUser = null;
     let schoolData = null;
     let kyleHistory = [];
+    let kyleWelcomedWithKeyPrompt = false;
+    let quizTimerInterval = null;
+    let activeQuizId = null;
 
-    function toggleTheme() {
-      document.body.classList.toggle('dark');
+    function toggleTheme() { document.body.classList.toggle('dark'); }
+
+    function getGeminiKey() { return localStorage.getItem('kyle_gemini_key') || ''; }
+    function saveGeminiKey() {
+      const val = document.getElementById('geminiKeyInput').value.trim();
+      if (!val) return alert('حط مفتاح جيميناي أولاً.');
+      localStorage.setItem('kyle_gemini_key', val);
+      alert('تم حفظ مفتاح جيميناي بنجاح!');
+    }
+    function promptGeminiKey() {
+      const val = prompt('حط مفتاح جيميناي (Gemini API Key):', getGeminiKey());
+      if (val !== null) {
+        localStorage.setItem('kyle_gemini_key', val.trim());
+        document.getElementById('geminiKeyInput').value = val.trim();
+      }
     }
 
-    // تسجيل الدخول
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const schoolCode = document.getElementById('loginSchoolCode').value.trim();
@@ -586,44 +428,24 @@
           body: JSON.stringify({ schoolCode, name, role })
         });
         const data = await res.json();
-        if (!res.ok) {
-          errEl.textContent = data.error || 'فشل تسجيل الدخول';
-          return;
-        }
+        if (!res.ok) { errEl.textContent = data.error || 'فشل تسجيل الدخول'; return; }
         enterApp(data.school, data.user);
-      } catch (err) {
+      } catch {
         errEl.textContent = 'تأكد من تشغيل السيرفر (node server.js)';
       }
     });
 
-    function openCreateSchoolModal() {
-      document.getElementById('createSchoolModal').style.display = 'flex';
-    }
-    function closeCreateSchoolModal() {
-      document.getElementById('createSchoolModal').style.display = 'none';
-    }
+    function openCreateSchoolModal() { document.getElementById('createSchoolModal').style.display = 'flex'; }
+    function closeCreateSchoolModal() { document.getElementById('createSchoolModal').style.display = 'none'; }
 
-    // إنشاء مدرسة مع تأثير التحميل
     async function createSchool() {
       const schoolName = document.getElementById('newSchoolName').value.trim();
       const adminName = document.getElementById('newAdminName').value.trim();
-      if (!schoolName || !adminName) {
-        alert('يرجى إدخال اسم المدرسة واسم المدير');
-        return;
-      }
+      if (!schoolName || !adminName) return alert('أدخل اسم المدرسة واسم المدير');
 
       closeCreateSchoolModal();
       const loader = document.getElementById('loaderOverlay');
-      const lTitle = document.getElementById('loaderTitle');
-      const lSub = document.getElementById('loaderSub');
       loader.style.display = 'flex';
-      lTitle.textContent = 'جاري إنشاء المدرسة...';
-      lSub.textContent = 'يتم تجهيز الفصول والواجبات وغرف النقاش...';
-
-      setTimeout(() => {
-        lTitle.textContent = 'جاري توليد رمز المدرسة...';
-        lSub.textContent = 'تعيين ' + adminName + ' مديراً للمدرسة';
-      }, 1100);
 
       try {
         const res = await fetch('/api/schools/create', {
@@ -632,17 +454,13 @@
           body: JSON.stringify({ schoolName, adminName })
         });
         const data = await res.json();
-
         setTimeout(() => {
           loader.style.display = 'none';
-          if (!res.ok) {
-            alert(data.error || 'حدث خطأ');
-            return;
-          }
-          alert(`تم إنشاء المدرسة بنجاح!\nاسم المدرسة: ${data.school.name}\nرمز المدرسة الخاص بك: ${data.school.code}\nصلاحيتك: مدير`);
+          if (!res.ok) return alert(data.error || 'حدث خطأ');
+          alert(`تم إنشاء المدرسة!\nالرمز: ${data.school.code}\nصلاحيتك: مدير`);
           enterApp(data.school, data.user);
-        }, 2300);
-      } catch (err) {
+        }, 1600);
+      } catch {
         loader.style.display = 'none';
         alert('تعذر الاتصال بالسيرفر');
       }
@@ -651,10 +469,8 @@
     async function enterApp(school, user) {
       currentSchool = school;
       currentUser = user;
-
       document.getElementById('authScreen').style.display = 'none';
       document.getElementById('appLayout').style.display = 'flex';
-
       document.getElementById('sideSchoolName').textContent = school.name;
       document.getElementById('sideSchoolCode').textContent = 'الرمز: ' + school.code;
       document.getElementById('welcomeName').textContent = user.name;
@@ -670,12 +486,12 @@
       document.getElementById('addAssignmentBtn').style.display = canManage ? 'inline-flex' : 'none';
       document.getElementById('addQuizBtn').style.display = canManage ? 'inline-flex' : 'none';
 
+      document.getElementById('geminiKeyInput').value = getGeminiKey();
       await loadSchoolData();
     }
 
     function logout() {
-      currentSchool = null;
-      currentUser = null;
+      clearInterval(quizTimerInterval);
       document.getElementById('appLayout').style.display = 'none';
       document.getElementById('authScreen').style.display = 'flex';
     }
@@ -691,72 +507,48 @@
       document.getElementById('statQuizzes').textContent = schoolData.quizzes.length;
       document.getElementById('statDiscussions').textContent = schoolData.discussions.length;
 
-      // عرض الواجبات
-      const asgBox = document.getElementById('assignmentsList');
-      if (!schoolData.assignments.length) {
-        asgBox.innerHTML = '<div class="card">لا توجد واجبات حالياً.</div>';
-      } else {
-        asgBox.innerHTML = schoolData.assignments.map(a => `
-          <div class="card">
-            <div class="item-header">
-              <div>
-                <h3 style="margin:0;">${a.title}</h3>
-                <span class="badge" style="margin-top:6px;">${a.subject}</span>
-                <span style="font-size:12px; color:var(--muted); margin-right:8px;">آخر موعد: ${a.dueDate || 'غير محدد'}</span>
-              </div>
-              <button class="btn btn-success btn-sm" onclick="submitAssignment('${a.id}')">تسليم الواجب</button>
+      document.getElementById('assignmentsList').innerHTML = schoolData.assignments.map(a => `
+        <div class="card">
+          <div class="item-header">
+            <div>
+              <h3 style="margin:0;">${a.title}</h3>
+              <span class="badge" style="margin-top:6px;">${a.subject}</span>
+              <span style="font-size:12px; color:var(--muted); margin-right:8px;">الأسئلة: ${a.questions.length} | التسليمات: ${a.submissions.length}</span>
             </div>
-            <p style="font-size:14px; color:var(--muted); margin:12px 0 6px;">${a.description || ''}</p>
-            <div style="font-size:12px; color:var(--muted);">عدد التسليمات: ${a.submissions.length}</div>
+            <button class="btn btn-success btn-sm" onclick="openSolveAssignment('${a.id}')">حل وتسليم الواجب</button>
           </div>
-        `).join('');
-      }
+          <p style="font-size:13px; color:var(--muted); margin:10px 0 0;">${a.description || ''}</p>
+        </div>
+      `).join('') || '<div class="card">لا توجد واجبات حالياً.</div>';
 
-      // عرض الاختبارات
-      const qzBox = document.getElementById('quizzesList');
-      if (!schoolData.quizzes.length) {
-        qzBox.innerHTML = '<div class="card">لا توجد اختبارات حالياً.</div>';
-      } else {
-        qzBox.innerHTML = schoolData.quizzes.map(q => `
-          <div class="card">
-            <div class="item-header">
-              <div>
-                <h3 style="margin:0;">${q.title}</h3>
-                <span class="badge" style="margin-top:6px;">${q.subject}</span>
-                <span style="font-size:12px; color:var(--muted); margin-right:8px;">المدة: ${q.duration} | الأسئلة: ${q.questions.length}</span>
-              </div>
-              <button class="btn btn-primary btn-sm" onclick="startQuiz('${q.id}')">ابدأ الاختبار</button>
+      document.getElementById('quizzesList').innerHTML = schoolData.quizzes.map(q => `
+        <div class="card">
+          <div class="item-header">
+            <div>
+              <h3 style="margin:0;">${q.title}</h3>
+              <span class="badge" style="margin-top:6px;">${q.subject}</span>
+              <span style="font-size:12px; color:var(--muted); margin-right:8px;">المدة: ${q.durationMinutes} دقيقة | الأسئلة: ${q.questions.length}</span>
             </div>
+            <button class="btn btn-primary btn-sm" onclick="startQuiz('${q.id}')">ابدأ الاختبار</button>
           </div>
-        `).join('');
-      }
+        </div>
+      `).join('') || '<div class="card">لا توجد اختبارات حالياً.</div>';
 
-      // عرض غرف النقاش
-      const discBox = document.getElementById('discussionsList');
-      if (!schoolData.discussions.length) {
-        discBox.innerHTML = '<div class="card">لا توجد غرف نقاش حالياً.</div>';
-      } else {
-        discBox.innerHTML = schoolData.discussions.map(d => `
-          <div class="card">
-            <div class="item-header">
-              <h3 style="margin:0;">${d.title}</h3>
-              <span style="font-size:12px; color:var(--muted);">بواسطة: ${d.author} (${d.role})</span>
-            </div>
-            <div style="margin:12px 0; max-height:190px; overflow-y:auto; background:var(--surface-2); padding:10px; border-radius:12px;">
-              ${d.messages.map(m => `
-                <div style="margin-bottom:8px; font-size:13px;">
-                  <strong>${m.sender}</strong> <span style="font-size:11px; color:var(--muted);">(${m.time})</span>:
-                  <div>${m.text}</div>
-                </div>
-              `).join('') || '<span style="font-size:12px; color:var(--muted);">لا توجد رسائل بعد.</span>'}
-            </div>
-            <div class="chat-input-row">
-              <input type="text" id="disc-in-${d.id}" placeholder="اكتب ردك في النقاش..." />
-              <button class="btn btn-primary btn-sm" onclick="sendDiscussionMsg('${d.id}')">إرسال</button>
-            </div>
+      document.getElementById('discussionsList').innerHTML = schoolData.discussions.map(d => `
+        <div class="card">
+          <div class="item-header">
+            <h3 style="margin:0;">${d.title}</h3>
+            <span style="font-size:12px; color:var(--muted);">بواسطة: ${d.author} (${d.role})</span>
           </div>
-        `).join('');
-      }
+          <div style="margin:12px 0; max-height:180px; overflow-y:auto; background:var(--surface-2); padding:10px; border-radius:12px;">
+            ${d.messages.map(m => `<div style="margin-bottom:8px; font-size:13px;"><strong>${m.sender}</strong>: ${m.text}</div>`).join('')}
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="disc-in-${d.id}" placeholder="اكتب ردك..." />
+            <button class="btn btn-primary btn-sm" onclick="sendDiscussionMsg('${d.id}')">إرسال</button>
+          </div>
+        </div>
+      `).join('') || '<div class="card">لا توجد غرف نقاش.</div>';
     }
 
     function switchTab(tab, btn) {
@@ -765,129 +557,159 @@
       document.getElementById('tab-' + tab).classList.add('active');
       if (btn) btn.classList.add('active');
 
-      const titles = {
-        dashboard: 'لوحة التحكم الرئيسية',
-        assignments: 'الواجبات',
-        quizzes: 'الاختبارات',
-        discussions: 'غرف النقاش',
-        kyle: 'كايل AI - المساعد الذكي'
-      };
-      document.getElementById('pageTitle').textContent = titles[tab] || 'المنصة';
+      if (tab === 'kyle' && !kyleWelcomedWithKeyPrompt) {
+        kyleWelcomedWithKeyPrompt = true;
+        const box = document.getElementById('kyleChatBox');
+        if (!box.children.length) {
+          appendKyleMsg('حط مفتاح جيميناي (Gemini API Key) فوق ثم ابدأ الدردشة مع كايل AI.', 'ai');
+        }
+      }
     }
 
-    function switchTabByName(name) {
-      const btn = document.querySelector(`.nav-btn[data-tab="${name}"]`);
-      switchTab(name, btn);
-    }
-
-    // إدارة الواجبات
+    // الواجبات
     function openAddAssignment() {
       document.getElementById('assignmentModal').style.display = 'flex';
+    }
+    function addAssignmentQuestionRow() {
+      const container = document.getElementById('asgQuestionsContainer');
+      const count = container.children.length + 1;
+      const div = document.createElement('div');
+      div.className = 'q-row';
+      div.innerHTML = `<input type="text" class="asg-q-input" placeholder="السؤال ${count}" />`;
+      container.appendChild(div);
     }
     async function submitNewAssignment() {
       const title = document.getElementById('asgTitle').value.trim();
       const subject = document.getElementById('asgSubject').value.trim();
       const dueDate = document.getElementById('asgDue').value;
       const description = document.getElementById('asgDesc').value.trim();
-      if (!title || !subject) return alert('أدخل عنوان الواجب والمادة');
+      const questions = [...document.querySelectorAll('.asg-q-input')].map(i => i.value.trim()).filter(Boolean);
+      if (!title || !subject) return alert('أدخل العنوان والمادة');
 
       await fetch(`/api/school/${currentSchool.code}/assignments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, subject, dueDate, description })
+        body: JSON.stringify({ title, subject, dueDate, description, questions })
       });
       document.getElementById('assignmentModal').style.display = 'none';
-      document.getElementById('asgTitle').value = '';
-      document.getElementById('asgSubject').value = '';
-      document.getElementById('asgDesc').value = '';
       await loadSchoolData();
     }
 
-    async function submitAssignment(id) {
-      const answer = prompt('اكتب إجابتك أو رابط الحل:');
-      if (!answer) return;
+    function openSolveAssignment(id) {
+      const asg = schoolData.assignments.find(a => a.id === id);
+      if (!asg) return;
+      document.getElementById('activeAssignmentBox').innerHTML = `
+        <div class="card" style="border-color:var(--accent);">
+          <h3 style="margin-top:0;">حل: ${asg.title}</h3>
+          ${asg.questions.map((q, idx) => `
+            <label>${idx + 1}. ${q}</label>
+            <textarea class="solve-asg-ans" rows="2" placeholder="اكتب إجابتك للسؤال ${idx + 1}..."></textarea>
+          `).join('')}
+          <button class="btn btn-success btn-sm" style="margin-top:12px;" onclick="submitAssignmentAnswers('${asg.id}')">إرسال الإجابات</button>
+        </div>
+      `;
+    }
+
+    async function submitAssignmentAnswers(id) {
+      const answers = [...document.querySelectorAll('.solve-asg-ans')].map(t => t.value.trim());
       await fetch(`/api/school/${currentSchool.code}/assignments/${id}/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ studentName: currentUser.name, answer })
+        body: JSON.stringify({ studentName: currentUser.name, answers })
       });
-      alert('تم تسليم الواجب بنجاح!');
+      alert('تم تسليم الواجب!');
+      document.getElementById('activeAssignmentBox').innerHTML = '';
       await loadSchoolData();
     }
 
-    // الاختبارات
-    async function addSampleQuiz() {
-      const title = prompt('عنوان الاختبار الجديد:', 'اختبار سريع في العلوم');
-      if (!title) return;
-      const subject = prompt('اسم المادة:', 'العلوم') || 'عام';
-      const qText = prompt('اكتب السؤال الأول:', 'ما هو الكوكب الأقرب للشمس؟');
-      if (!qText) return;
-      const correct = prompt('الإجابة الصحيحة:', 'عطارد') || 'نعم';
+    // الاختبارات مع المؤقت
+    function openAddQuizModal() { document.getElementById('quizModal').style.display = 'flex'; }
+    async function submitNewQuiz() {
+      const title = document.getElementById('qzTitle').value.trim();
+      const subject = document.getElementById('qzSubject').value.trim();
+      const durationMinutes = Number(document.getElementById('qzDuration').value) || 10;
+      const qText = document.getElementById('qzQ1').value.trim();
+      const opts = document.getElementById('qzOpts1').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!title || !qText) return alert('أدخل العنوان والسؤال');
 
       await fetch(`/api/school/${currentSchool.code}/quizzes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title,
-          subject,
-          duration: '10 دقائق',
-          questions: [
-            { q: qText, options: [correct, 'المريخ', 'زحل', 'نبتون'], answer: 0 }
-          ]
+          title, subject, durationMinutes,
+          questions: [{ q: qText, options: opts.length >= 2 ? opts : ['نعم', 'لا'], answer: 0 }]
         })
       });
+      document.getElementById('quizModal').style.display = 'none';
       await loadSchoolData();
     }
 
     function startQuiz(id) {
       const quiz = schoolData.quizzes.find(q => q.id === id);
       if (!quiz) return;
+      clearInterval(quizTimerInterval);
+      activeQuizId = id;
+      let remaining = quiz.durationMinutes * 60;
+
       const box = document.getElementById('activeQuizBox');
       box.innerHTML = `
         <div class="card" style="border-color:var(--primary);">
-          <h3 style="margin-top:0;">${quiz.title}</h3>
-          ${quiz.questions.map((q, idx) => `
-            <div style="margin-bottom:14px;">
-              <strong>${idx + 1}. ${q.q}</strong>
-              <div style="margin-top:6px;">
+          <div class="item-header">
+            <h3 style="margin:0;">${quiz.title}</h3>
+            <span class="timer-pill" id="quizTimerDisplay">--:--</span>
+          </div>
+          <div style="margin-top:14px;">
+            ${quiz.questions.map((q, idx) => `
+              <div style="margin-bottom:14px;">
+                <strong>${idx + 1}. ${q.q}</strong>
                 ${q.options.map((opt, oIdx) => `
                   <label style="font-weight:400; display:flex; align-items:center; gap:8px; cursor:pointer;">
                     <input type="radio" name="q_${idx}" value="${oIdx}" style="width:auto;" /> ${opt}
                   </label>
                 `).join('')}
               </div>
-            </div>
-          `).join('')}
-          <button class="btn btn-success btn-sm" onclick="finishQuiz('${quiz.id}')">إنهاء وتصحيح الاختبار</button>
+            `).join('')}
+          </div>
+          <button class="btn btn-success btn-sm" onclick="finishQuiz(false)">إنهاء وتصحيح الاختبار</button>
         </div>
       `;
+
+      const updateTimer = () => {
+        const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const secs = String(remaining % 60).padStart(2, '0');
+        const el = document.getElementById('quizTimerDisplay');
+        if (el) el.textContent = `الوقت المتبقي: ${mins}:${secs}`;
+        if (remaining <= 0) {
+          clearInterval(quizTimerInterval);
+          finishQuiz(true);
+        }
+        remaining--;
+      };
+      updateTimer();
+      quizTimerInterval = setInterval(updateTimer, 1000);
     }
 
-    function finishQuiz(id) {
-      const quiz = schoolData.quizzes.find(q => q.id === id);
+    function finishQuiz(autoSubmitted) {
+      clearInterval(quizTimerInterval);
+      const quiz = schoolData.quizzes.find(q => q.id === activeQuizId);
+      if (!quiz) return;
       let score = 0;
       quiz.questions.forEach((q, idx) => {
         const picked = document.querySelector(`input[name="q_${idx}"]:checked`);
         if (picked && Number(picked.value) === q.answer) score++;
       });
-      alert(`نتيجتك: ${score} من ${quiz.questions.length}`);
+      alert(`${autoSubmitted ? 'انتهى الوقت وتم التسليم تلقائياً!\n' : ''}نتيجتك: ${score} من ${quiz.questions.length}`);
       document.getElementById('activeQuizBox').innerHTML = '';
     }
 
-    // غرف النقاش
     async function createDiscussionRoom() {
       const title = prompt('عنوان غرفة النقاش:');
       if (!title) return;
-      const firstMessage = prompt('اكتب الرسالة الافتتاحية:') || '';
+      const firstMessage = prompt('الرسالة الافتتاحية:') || '';
       await fetch(`/api/school/${currentSchool.code}/discussions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title,
-          author: currentUser.name,
-          role: currentUser.role,
-          firstMessage
-        })
+        body: JSON.stringify({ title, author: currentUser.name, role: currentUser.role, firstMessage })
       });
       await loadSchoolData();
     }
@@ -899,17 +721,12 @@
       await fetch(`/api/school/${currentSchool.code}/discussions/${id}/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sender: currentUser.name,
-          role: currentUser.role,
-          text
-        })
+        body: JSON.stringify({ sender: currentUser.name, role: currentUser.role, text })
       });
       input.value = '';
       await loadSchoolData();
     }
 
-    // كايل AI
     function appendKyleMsg(text, role) {
       const box = document.getElementById('kyleChatBox');
       const div = document.createElement('div');
@@ -922,16 +739,23 @@
 
     function clearKyleChat() {
       kyleHistory = [];
-      document.getElementById('kyleChatBox').innerHTML =
-        '<div class="msg ai">تم مسح المحادثة. اسألني أي سؤال يا بطل!</div>';
+      document.getElementById('kyleChatBox').innerHTML = '';
+      appendKyleMsg('حط مفتاح جيميناي (Gemini API Key) فوق ثم ابدأ الدردشة مع كايل AI.', 'ai');
     }
 
     async function sendToKyle() {
+      const apiKey = document.getElementById('geminiKeyInput').value.trim() || getGeminiKey();
+      if (!apiKey) {
+        appendKyleMsg('حط مفتاح جيميناي أولاً قبل الإرسال.', 'ai');
+        return;
+      }
+      localStorage.setItem('kyle_gemini_key', apiKey);
+
       const input = document.getElementById('kyleInput');
       const message = input.value.trim();
       if (!message) return;
-
       input.value = '';
+
       appendKyleMsg(message, 'user');
       const loadingEl = appendKyleMsg('كايل AI يفكر...', 'ai');
 
@@ -939,23 +763,13 @@
         const res = await fetch('/api/kyle-ai', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message,
-            history: kyleHistory,
-            schoolName: currentSchool?.name || 'مدرسة كيوب'
-          })
+          body: JSON.stringify({ message, history: kyleHistory, schoolName: currentSchool?.name, apiKey })
         });
         const data = await res.json();
-
-        if (!res.ok) {
-          loadingEl.textContent = 'خطأ: ' + (data.error || 'تعذر الرد.');
-          return;
-        }
-
+        if (!res.ok) { loadingEl.textContent = 'خطأ: ' + (data.error || 'تعذر الرد.'); return; }
         loadingEl.textContent = data.reply;
-        kyleHistory.push({ role: 'user', text: message });
-        kyleHistory.push({ role: 'model', text: data.reply });
-      } catch (err) {
+        kyleHistory.push({ role: 'user', text: message }, { role: 'model', text: data.reply });
+      } catch {
         loadingEl.textContent = 'تعذر الاتصال بالسيرفر.';
       }
     }
