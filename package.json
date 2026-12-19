@@ -1,6 +1,6 @@
 {
   "name": "classera-clone-kyle-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "منصة تعليمية شبيهة بكلاسيرا مع كايل AI",
   "main": "server.js",
   "scripts": {
