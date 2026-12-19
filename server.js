@@ -5,15 +5,14 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ضع مفتاح Google AI Studio هنا أو في متغيرات البيئة GEMINI_API_KEY
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'ضع_مفتاح_GEMINI_API_هنا';
+const DEFAULT_GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static(path.join(__dirname)));
 
-// قاعدة بيانات في الذاكرة (محفوظ فيها مدرسة كيوب افتراضياً)
+// قاعدة بيانات في الذاكرة (مدرسة كيوب محفوظة دون إظهار رمزها في الواجهة)
 const schools = {
   '21222': {
     code: '21222',
@@ -26,17 +25,11 @@ const schools = {
         title: 'واجب الرياضيات: المعادلات الخطية',
         subject: 'الرياضيات',
         dueDate: '2026-12-25',
-        description: 'حل التمارين من 1 إلى 5 في الفصل الثاني وإرفاق الخطوات.',
-        status: 'قيد التسليم',
-        submissions: []
-      },
-      {
-        id: 'asg-2',
-        title: 'بحث قصير عن الخلية النباتية',
-        subject: 'العلوم',
-        dueDate: '2026-12-28',
-        description: 'اكتب ملخصاً من صفحتين يوضح أجزاء الخلية ووظائفها.',
-        status: 'قيد التسليم',
+        description: 'أجب عن الأسئلة التالية بدقة.',
+        questions: [
+          'حل المعادلة: 2x + 6 = 14',
+          'ما ميل المستقيم المار بالنقطتين (0, 0) و (2, 4)؟'
+        ],
         submissions: []
       }
     ],
@@ -45,7 +38,7 @@ const schools = {
         id: 'qz-1',
         title: 'اختبار قصير: أساسيات البرمجة',
         subject: 'الحاسب الآلي',
-        duration: '15 دقيقة',
+        durationMinutes: 2,
         questions: [
           {
             q: 'أي لغة تُستخدم عادةً لتنسيق صفحات الويب؟',
@@ -56,11 +49,6 @@ const schools = {
             q: 'ما هو الرمز المستخدم لتعليق سطر واحد في JavaScript؟',
             options: ['#', '//', '<!--', '--'],
             answer: 1
-          },
-          {
-            q: 'أي بروتوكول يُستخدم لتصفح المواقع بشكل آمن؟',
-            options: ['FTP', 'HTTP', 'HTTPS', 'SMTP'],
-            answer: 2
           }
         ]
       }
@@ -76,7 +64,7 @@ const schools = {
           {
             sender: 'الإدارة العامة',
             role: 'مدير',
-            text: 'أهلاً بكم في غرف النقاش الخاصة بمدرسة كيوب! شاركونا نصائحكم لتنظيم الوقت.',
+            text: 'أهلاً بكم في غرف النقاش الخاصة بالمدرسة!',
             time: '08:00 م'
           }
         ]
@@ -93,14 +81,13 @@ function generateSchoolCode() {
   return code;
 }
 
-// التحقق من رمز المدرسة وتسجيل الدخول
 app.post('/api/login', (req, res) => {
   const { schoolCode, name, role } = req.body;
   const code = String(schoolCode || '').trim();
   const school = schools[code];
 
   if (!school) {
-    return res.status(404).json({ error: 'رمز المدرسة غير صحيح. جرب الرمز المحفوظ: 21222' });
+    return res.status(404).json({ error: 'رمز المدرسة غير صحيح.' });
   }
 
   res.json({
@@ -112,7 +99,6 @@ app.post('/api/login', (req, res) => {
   });
 });
 
-// إنشاء مدرسة جديدة وتوليد رمز لها
 app.post('/api/schools/create', (req, res) => {
   const { schoolName, adminName } = req.body;
   if (!schoolName || !adminName) {
@@ -152,33 +138,36 @@ app.post('/api/schools/create', (req, res) => {
   });
 });
 
-// جلب بيانات المدرسة
 app.get('/api/school/:code', (req, res) => {
   const school = schools[req.params.code];
   if (!school) return res.status(404).json({ error: 'المدرسة غير موجودة' });
   res.json(school);
 });
 
-// إضافة واجب
+// إضافة واجب بعدة أسئلة
 app.post('/api/school/:code/assignments', (req, res) => {
   const school = schools[req.params.code];
   if (!school) return res.status(404).json({ error: 'المدرسة غير موجودة' });
 
-  const { title, subject, dueDate, description } = req.body;
+  const { title, subject, dueDate, description, questions } = req.body;
+  const cleanQuestions = Array.isArray(questions)
+    ? questions.map(q => String(q || '').trim()).filter(Boolean)
+    : [];
+
   const item = {
     id: 'asg-' + Date.now(),
     title,
     subject,
     dueDate,
     description,
-    status: 'قيد التسليم',
+    questions: cleanQuestions.length ? cleanQuestions : ['أجب عن الواجب المطلوب.'],
     submissions: []
   };
   school.assignments.unshift(item);
   res.json(item);
 });
 
-// تسليم واجب
+// تسليم واجب بإجابات متعددة
 app.post('/api/school/:code/assignments/:id/submit', (req, res) => {
   const school = schools[req.params.code];
   if (!school) return res.status(404).json({ error: 'المدرسة غير موجودة' });
@@ -186,33 +175,32 @@ app.post('/api/school/:code/assignments/:id/submit', (req, res) => {
   const asg = school.assignments.find(a => a.id === req.params.id);
   if (!asg) return res.status(404).json({ error: 'الواجب غير موجود' });
 
-  const { studentName, answer } = req.body;
+  const { studentName, answers } = req.body;
   asg.submissions.push({
     studentName,
-    answer,
+    answers: Array.isArray(answers) ? answers : [String(answers || '')],
     submittedAt: new Date().toLocaleString('ar-SA')
   });
   res.json({ ok: true, assignment: asg });
 });
 
-// إضافة اختبار
+// إضافة اختبار بمدة زمنية محددة
 app.post('/api/school/:code/quizzes', (req, res) => {
   const school = schools[req.params.code];
   if (!school) return res.status(404).json({ error: 'المدرسة غير موجودة' });
 
-  const { title, subject, duration, questions } = req.body;
+  const { title, subject, durationMinutes, questions } = req.body;
   const quiz = {
     id: 'qz-' + Date.now(),
     title,
     subject,
-    duration: duration || '15 دقيقة',
-    questions: questions || []
+    durationMinutes: Math.max(1, Number(durationMinutes) || 10),
+    questions: Array.isArray(questions) && questions.length ? questions : []
   };
   school.quizzes.unshift(quiz);
   res.json(quiz);
 });
 
-// إنشاء غرفة نقاش
 app.post('/api/school/:code/discussions', (req, res) => {
   const school = schools[req.params.code];
   if (!school) return res.status(404).json({ error: 'المدرسة غير موجودة' });
@@ -237,7 +225,6 @@ app.post('/api/school/:code/discussions', (req, res) => {
   res.json(disc);
 });
 
-// إرسال رسالة في غرفة نقاش
 app.post('/api/school/:code/discussions/:id/messages', (req, res) => {
   const school = schools[req.params.code];
   if (!school) return res.status(404).json({ error: 'المدرسة غير موجودة' });
@@ -256,22 +243,21 @@ app.post('/api/school/:code/discussions/:id/messages', (req, res) => {
   res.json(msg);
 });
 
-// كايل AI عبر Gemini API
+// كايل AI عبر Gemini API مع دعم مفتاح المستخدم
 app.post('/api/kyle-ai', async (req, res) => {
-  const { message, history = [], schoolName = 'مدرسة كيوب' } = req.body;
+  const { message, history = [], schoolName = 'المنصة التعليمية', apiKey } = req.body;
+  const keyToUse = String(apiKey || DEFAULT_GEMINI_API_KEY || '').trim();
+
+  if (!keyToUse) {
+    return res.status(400).json({ error: 'حط مفتاح جيميناي أولاً لاستخدام كايل AI.' });
+  }
 
   if (!message || !message.trim()) {
     return res.status(400).json({ error: 'الرسالة فارغة.' });
   }
 
-  if (!GEMINI_API_KEY || GEMINI_API_KEY === 'ضع_مفتاح_GEMINI_API_هنا') {
-    return res.status(500).json({
-      error: 'لم يتم ضبط مفتاح GEMINI_API_KEY في server.js أو متغيرات البيئة.'
-    });
-  }
-
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(keyToUse)}`;
 
     const contents = [
       ...history.slice(-8).map(h => ({
@@ -291,7 +277,7 @@ app.post('/api/kyle-ai', async (req, res) => {
         system_instruction: {
           parts: [
             {
-              text: `أنت "كايل AI" (Kyle AI)، المساعد التعليمي الذكي داخل منصة "${schoolName}" التعليمية الشبيهة بكلاسيرا. تحدث باللغة العربية بأسلوب ودود وواضح ومختصر، وساعد الطلاب والمعلمين والمدراء في حل الواجبات وشرح الدروس وتلخيص المواد وكتابة أسئلة الاختبارات.`
+              text: `أنت "كايل AI" (Kyle AI)، المساعد التعليمي الذكي داخل "${schoolName}" الشبيهة بكلاسيرا. تحدث باللغة العربية بأسلوب ودود وواضح ومختصر.`
             }
           ]
         },
@@ -313,7 +299,7 @@ app.post('/api/kyle-ai', async (req, res) => {
 
     const reply =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'لم أتمكن من توليد إجابة حالياً، حاول مرة أخرى.';
+      'لم أتمكن من توليد إجابة حالياً.';
 
     res.json({ reply });
   } catch (err) {
@@ -327,5 +313,4 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`المنصة تعمل الآن على: http://localhost:${PORT}`);
-  console.log(`رمز المدرسة الافتراضي: 21222 (مدرسة كيوب)`);
 });
